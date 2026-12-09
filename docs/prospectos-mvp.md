@@ -28,7 +28,15 @@ El aviso de privacidad, el correo `support@sentriq.xytriq.com`, la atención de 
 
 ## Despliegue
 
-El despliegue automático hace un avance rápido de `origin/main`; no ejecuta migraciones ni seeders. El propietario confirmó que producción recoge los cambios de `main` cada dos minutos. La página pública de cámaras muestra los tres paquetes del catálogo. Ejecutar los siguientes pasos al introducir cambios de esquema o preparar un entorno nuevo; no usar `migrate:fresh` en una base con datos:
+La tarea de HestiaCP del usuario `zauryx` se ejecuta cada dos minutos. El script actualiza `origin/main` por avance rápido y ejecuta `php artisan migrate --force` sobre la versión desplegada. Si falla una migración, la siguiente ejecución vuelve a intentarla aunque el código esté actualizado. Los seeders se ejecutan aparte.
+
+La tarea de despliegue de HestiaCP usa este comando:
+
+```cron
+*/2 * * * * /usr/bin/flock -n /home/zauryx/tmp/sentriq-main-deploy.lock /home/zauryx/web/sentriq.xytriq.com/public_html/scripts/deploy-main.sh >> /home/zauryx/web/sentriq.xytriq.com/public_html/storage/logs/deploy-main.log 2>&1
+```
+
+El archivo `deploy/sentriq-main-deploy.cron` ejecuta el planificador de Laravel con `schedule:run`. Para preparar un entorno nuevo o revisar el estado de las migraciones, usa los pasos siguientes. Evita `migrate:fresh` en una base con datos.
 
 ```bash
 cd /home/zauryx/web/sentriq.xytriq.com/public_html

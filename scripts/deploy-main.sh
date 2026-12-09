@@ -56,24 +56,24 @@ remote_commit="$("${GIT[@]}" rev-parse FETCH_HEAD 2>> "$LOG_FILE")" || {
     exit 1
 }
 
-if [[ "$local_commit" == "$remote_commit" ]]; then
-    exit 0
+if [[ "$local_commit" != "$remote_commit" ]]; then
+    if "${GIT[@]}" merge-base --is-ancestor "$local_commit" "$remote_commit"; then
+        if ! "${GIT[@]}" merge --ff-only --quiet "$remote_commit" >> "$LOG_FILE" 2>&1; then
+            log "ERROR: falló la actualización por avance rápido."
+            exit 1
+        fi
+
+        log "Actualizado origin/${BRANCH}: ${local_commit:0:7} -> ${remote_commit:0:7}."
+    elif "${GIT[@]}" merge-base --is-ancestor "$remote_commit" "$local_commit"; then
+        log "AVISO: la rama local está por delante de origin/${BRANCH}; no se modificó."
+        exit 0
+    else
+        log "ERROR: la rama local y origin/${BRANCH} han divergido; se requiere intervención manual."
+        exit 1
+    fi
 fi
 
-if "${GIT[@]}" merge-base --is-ancestor "$local_commit" "$remote_commit"; then
-    if "${GIT[@]}" merge --ff-only --quiet "$remote_commit" >> "$LOG_FILE" 2>&1; then
-        log "Actualizado origin/${BRANCH}: ${local_commit:0:7} -> ${remote_commit:0:7}."
-        exit 0
-    fi
-
-    log "ERROR: falló la actualización por avance rápido."
+if ! /usr/bin/php artisan migrate --force --no-interaction --no-ansi >> "$LOG_FILE" 2>&1; then
+    log "ERROR: fallaron las migraciones de Laravel."
     exit 1
 fi
-
-if "${GIT[@]}" merge-base --is-ancestor "$remote_commit" "$local_commit"; then
-    log "AVISO: la rama local está por delante de origin/${BRANCH}; no se modificó."
-    exit 0
-fi
-
-log "ERROR: la rama local y origin/${BRANCH} han divergido; se requiere intervención manual."
-exit 1

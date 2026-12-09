@@ -8,7 +8,7 @@ El panel acepta fotos JPG, PNG y WebP y videos MP4 y WebM. Se pueden subir hasta
 
 ## Instalación y despliegue
 
-Aplica las migraciones con `php artisan migrate` en local o `php artisan migrate --force` en producción. El despliegue automático del repositorio no ejecuta las migraciones.
+Aplica las migraciones con `php artisan migrate` en local. En producción, la tarea de HestiaCP ejecuta las migraciones durante el despliegue.
 
 Configura `upload_max_filesize = 25M` y `post_max_size = 110M` en el PHP que atiende la web. Si el servidor frontal limita el tamaño de las peticiones, permite un cuerpo de al menos 110 MiB para aceptar cuatro archivos de tamaño máximo.
 
