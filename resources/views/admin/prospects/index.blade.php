@@ -27,10 +27,41 @@
         <p><strong>{{ $whatsappClicks }}</strong> clics a WhatsApp en el periodo. Son eventos anónimos, no conversaciones ni prospectos.</p>
     </section>
 
-    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Prospecto</th><th>Servicio</th><th>Fuente</th><th>Etapa</th><th>Seguimiento</th><th></th></tr></thead><tbody>
-        @forelse ($prospects as $prospect)
-            <tr><td><strong>{{ $prospect->displayName() }}</strong><small>{{ $prospect->phone ?: $prospect->email }}</small></td><td>{{ config('sentriq.services.'.$prospect->service_interest.'.name', '—') }}</td><td>{{ \App\Models\Prospect::SOURCES[$prospect->source] }}</td><td><span class="status-pill {{ in_array($prospect->stage, ['won', 'interested']) ? 'is-active' : ($prospect->stage === 'new' ? 'is-pending' : '') }}">{{ \App\Models\Prospect::STAGES[$prospect->stage] }}</span></td><td @class(['is-overdue' => $prospect->next_follow_up_at?->isPast()])>{{ $prospect->next_follow_up_at?->format('d/m/Y H:i') ?: '—' }}</td><td class="table-actions"><a href="{{ route('admin.prospects.show', $prospect) }}">Abrir</a><a href="{{ route('admin.prospects.edit', $prospect) }}">Editar</a></td></tr>
-        @empty <tr><td colspan="6" class="empty-cell">No hay prospectos con estos filtros.</td></tr> @endforelse
-    </tbody></table></div>
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Prospecto</th>
+                    <th>Servicio</th>
+                    <th>Fuente</th>
+                    <th>Etapa</th>
+                    <th>Seguimiento</th>
+                    <th class="table-actions-heading" scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($prospects as $prospect)
+                    <tr>
+                        <td>
+                            <strong>{{ $prospect->displayName() }}</strong>
+                            <small>{{ $prospect->phone ?: $prospect->email }}</small>
+                        </td>
+                        <td>{{ config('sentriq.services.'.$prospect->service_interest.'.name', '—') }}</td>
+                        <td>{{ \App\Models\Prospect::SOURCES[$prospect->source] }}</td>
+                        <td><span class="status-pill {{ in_array($prospect->stage, ['won', 'interested']) ? 'is-active' : ($prospect->stage === 'new' ? 'is-pending' : '') }}">{{ \App\Models\Prospect::STAGES[$prospect->stage] }}</span></td>
+                        <td @class(['is-overdue' => $prospect->next_follow_up_at?->isPast()])>{{ $prospect->next_follow_up_at?->format('d/m/Y H:i') ?: '—' }}</td>
+                        <td>
+                            <div class="table-actions">
+                                <a href="{{ route('admin.prospects.show', $prospect) }}">Abrir</a>
+                                <a href="{{ route('admin.prospects.edit', $prospect) }}">Editar</a>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="6" class="empty-cell">No hay prospectos con estos filtros.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
     <div class="pagination">{{ $prospects->links() }}</div>
 @endsection

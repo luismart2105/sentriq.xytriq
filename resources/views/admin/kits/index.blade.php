@@ -25,12 +25,14 @@
                         </td>
                         <td><span @class(['status-pill', 'is-active' => $kit->active])>{{ $kit->active ? 'Publicado' : 'Borrador' }}</span></td>
                         <td>{{ $kit->sort_order }}</td>
-                        <td class="table-actions">
-                            <a href="{{ route('admin.kits.edit', $kit) }}">Editar</a>
-                            <form method="POST" action="{{ route('admin.kits.destroy', $kit) }}" onsubmit="return confirm('¿Eliminar este kit?')">
-                                @csrf @method('DELETE')
-                                <button type="submit">Eliminar</button>
-                            </form>
+                        <td>
+                            <div class="table-actions">
+                                <a href="{{ route('admin.kits.edit', $kit) }}">Editar</a>
+                                <form method="POST" action="{{ route('admin.kits.destroy', $kit) }}" onsubmit="return confirm('¿Eliminar este kit?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit">Eliminar</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty

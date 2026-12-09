@@ -21,14 +21,16 @@
                     <tr>
                         <td><strong>{{ $category->name }}</strong></td>
                         <td>{{ $category->works_count }}</td>
-                        <td class="table-actions">
-                            <a href="{{ route('admin.portfolio-categories.edit', $category) }}">Editar</a>
-                            @if ($category->works_count === 0)
-                                <form method="POST" action="{{ route('admin.portfolio-categories.destroy', $category) }}" onsubmit="return confirm('¿Eliminar esta categoría?')">
-                                    @csrf @method('DELETE')
-                                    <button type="submit">Eliminar</button>
-                                </form>
-                            @endif
+                        <td>
+                            <div class="table-actions">
+                                <a href="{{ route('admin.portfolio-categories.edit', $category) }}">Editar</a>
+                                @if ($category->works_count === 0)
+                                    <form method="POST" action="{{ route('admin.portfolio-categories.destroy', $category) }}" onsubmit="return confirm('¿Eliminar esta categoría?')">
+                                        @csrf @method('DELETE')
+                                        <button type="submit">Eliminar</button>
+                                    </form>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty

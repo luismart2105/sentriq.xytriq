@@ -21,12 +21,14 @@
                         <td>{{ $work->category->name }}</td>
                         <td>{{ $work->media_count }}</td>
                         <td><span @class(['status-pill', 'is-active' => $work->is_published])>{{ $work->is_published ? 'Publicado' : 'Borrador' }}</span></td>
-                        <td class="table-actions">
-                            <a href="{{ route('admin.portfolio.edit', $work) }}">Editar</a>
-                            <form method="POST" action="{{ route('admin.portfolio.destroy', $work) }}" onsubmit="return confirm('¿Eliminar este trabajo y sus archivos?')">
-                                @csrf @method('DELETE')
-                                <button type="submit">Eliminar</button>
-                            </form>
+                        <td>
+                            <div class="table-actions">
+                                <a href="{{ route('admin.portfolio.edit', $work) }}">Editar</a>
+                                <form method="POST" action="{{ route('admin.portfolio.destroy', $work) }}" onsubmit="return confirm('¿Eliminar este trabajo y sus archivos?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit">Eliminar</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty

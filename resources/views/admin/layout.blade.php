@@ -6,7 +6,7 @@
         <meta name="robots" content="noindex, nofollow">
         <title>@yield('title', 'Administración') | Sentriq</title>
         <link rel="icon" type="image/png" href="{{ asset('assets/brand/favicon.png') }}">
-        <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}?v={{ filemtime(public_path('assets/css/admin.css')) }}">
     </head>
     <body>
         <header class="admin-header">

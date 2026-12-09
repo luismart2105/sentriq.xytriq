@@ -399,11 +399,16 @@ select {
     color: var(--muted);
 }
 
+.admin-table .table-actions-heading {
+    text-align: right;
+}
+
 .table-actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 0.8rem;
+    white-space: nowrap;
 }
 
 .table-actions a,

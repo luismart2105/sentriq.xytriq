@@ -19,11 +19,13 @@
                         <td>{{ $quote->quote_date->format('d/m/Y') }}</td>
                         <td><strong>${{ number_format($quote->total(), 2) }}</strong></td>
                         <td><span @class(['status-pill', 'is-active' => $quote->status === 'accepted', 'is-pending' => $quote->status === 'sent'])>{{ ['draft' => 'Borrador', 'sent' => 'Enviado', 'accepted' => 'Aceptado'][$quote->status] }}</span></td>
-                        <td class="table-actions">
-                            <a href="{{ route('admin.quotes.show', $quote) }}" target="_blank">Ver / PDF</a>
-                            <a href="{{ route('admin.quotes.edit', $quote) }}">Editar</a>
-                            <form method="POST" action="{{ route('admin.quotes.duplicate', $quote) }}">@csrf<button type="submit">Duplicar</button></form>
-                            <form method="POST" action="{{ route('admin.quotes.destroy', $quote) }}" onsubmit="return confirm('¿Eliminar este presupuesto?')">@csrf @method('DELETE')<button type="submit">Eliminar</button></form>
+                        <td>
+                            <div class="table-actions">
+                                <a href="{{ route('admin.quotes.show', $quote) }}" target="_blank">Ver / PDF</a>
+                                <a href="{{ route('admin.quotes.edit', $quote) }}">Editar</a>
+                                <form method="POST" action="{{ route('admin.quotes.duplicate', $quote) }}">@csrf<button type="submit">Duplicar</button></form>
+                                <form method="POST" action="{{ route('admin.quotes.destroy', $quote) }}" onsubmit="return confirm('¿Eliminar este presupuesto?')">@csrf @method('DELETE')<button type="submit">Eliminar</button></form>
+                            </div>
                         </td>
                     </tr>
                 @empty
