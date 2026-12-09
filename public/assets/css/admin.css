@@ -60,6 +60,7 @@ select {
 
 .admin-header nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
 }
@@ -535,6 +536,7 @@ select {
 
     .admin-header nav {
         width: 100%;
+        flex-wrap: nowrap;
         overflow-x: auto;
     }
 
@@ -563,3 +565,41 @@ select {
 }
  .kit-media-editor { display: grid; gap: 1rem; min-width: 0; }
  .kit-media-editor img { max-width: 100%; object-fit: contain; background: white; border-radius: 0.5rem; }
+
+.portfolio-work-form > .heading-actions,
+.portfolio-admin-media {
+    margin-top: 1rem;
+}
+
+.portfolio-admin-media {
+    min-width: 0;
+    margin-inline: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+}
+
+.portfolio-admin-media legend {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.portfolio-admin-media__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+}
+
+.portfolio-admin-media__grid img,
+.portfolio-admin-media__grid video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.55rem;
+    background: var(--navy);
+    object-fit: contain;
+}
+
+.portfolio-admin-media__grid .check-control {
+    margin-top: 0.5rem;
+}

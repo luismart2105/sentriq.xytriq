@@ -34,6 +34,7 @@ class SeoController extends Controller
                 fn (string $service): string => route('services.show', $service),
                 array_keys(config('sentriq.services')),
             ),
+            route('portfolio.index'),
             route('about'),
             route('warranty'),
             route('contact'),

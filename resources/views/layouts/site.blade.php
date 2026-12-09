@@ -61,6 +61,7 @@
                 <nav id="main-navigation" class="main-nav" aria-label="Navegación principal" data-nav>
                     <a @class(['is-active' => request()->routeIs('home')]) href="{{ route('home') }}">Inicio</a>
                     <a @class(['is-active' => request()->routeIs('services.*')]) href="{{ route('services.index') }}">Servicios</a>
+                    <a @class(['is-active' => request()->routeIs('portfolio.*')]) href="{{ route('portfolio.index') }}">Portafolio</a>
                     <a @class(['is-active' => request()->routeIs('about')]) href="{{ route('about') }}">Nosotros</a>
                     <a @class(['is-active' => request()->routeIs('warranty')]) href="{{ route('warranty') }}">Garantías</a>
                     <a @class(['is-active' => request()->routeIs('contact')]) href="{{ route('contact') }}">Contacto</a>
@@ -88,13 +89,14 @@
                         </span>
                     </a>
                     <p>{{ config('sentriq.brand.slogan') }}</p>
-                    <span class="illustrative-note">Las fotografías del sitio son ilustrativas.</span>
+                    <span class="illustrative-note">Las imágenes promocionales son ilustrativas.</span>
                 </div>
 
                 <div>
                     <h2>Explora</h2>
                     <ul>
                         <li><a href="{{ route('services.index') }}">Servicios</a></li>
+                        <li><a href="{{ route('portfolio.index') }}">Portafolio</a></li>
                         <li><a href="{{ route('about') }}">Nosotros</a></li>
                         <li><a href="{{ route('warranty') }}">Garantías</a></li>
                         <li><a href="{{ route('contact') }}">Contacto</a></li>

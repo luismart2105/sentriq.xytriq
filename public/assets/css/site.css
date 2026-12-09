@@ -2034,3 +2034,114 @@ p {
         transition-duration: 0.01ms !important;
     }
 }
+
+.portfolio-filters,
+.portfolio-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.portfolio-filters {
+    margin-bottom: 1.5rem;
+}
+
+.portfolio-filters a[aria-current] {
+    color: var(--white);
+    border-color: var(--navy-900);
+    background: var(--navy-900);
+}
+
+.portfolio-pagination {
+    margin-top: 1.5rem;
+}
+
+.portfolio-grid,
+.portfolio-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+}
+
+.portfolio-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.portfolio-card {
+    min-width: 0;
+}
+
+.portfolio-card > a {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    transition: box-shadow 180ms ease;
+}
+
+.portfolio-card > a:hover,
+.portfolio-card > a:focus-visible {
+    box-shadow: var(--shadow-md);
+}
+
+.portfolio-card__cover,
+.portfolio-card__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.portfolio-card__placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--blue-600);
+    background: var(--blue-100);
+}
+
+.portfolio-card__placeholder svg {
+    width: 2.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+}
+
+.portfolio-card__body {
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.portfolio-card__body h2 {
+    margin: 0.5rem 0;
+    font-size: 1.4rem;
+}
+
+.portfolio-card__body p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.portfolio-description {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.portfolio-gallery {
+    margin-bottom: 1.5rem;
+    align-items: start;
+}
+
+.portfolio-gallery img,
+.portfolio-gallery video {
+    display: block;
+    width: 100%;
+    max-height: 36rem;
+    border-radius: var(--radius-md);
+    background: var(--navy-950);
+    object-fit: contain;
+}
+
+.portfolio-gallery video {
+    aspect-ratio: 16 / 9;
+}

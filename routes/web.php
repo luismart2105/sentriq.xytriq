@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\KitController as AdminKitController;
+use App\Http\Controllers\Admin\PortfolioCategoryController as AdminPortfolioCategoryController;
+use App\Http\Controllers\Admin\PortfolioWorkController as AdminPortfolioWorkController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\ProspectActivityController as AdminProspectActivityController;
 use App\Http\Controllers\Admin\ProspectController as AdminProspectController;
@@ -12,6 +14,8 @@ use App\Http\Controllers\ClientQuoteSignatureController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MailDiscoveryController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\PortfolioMediaController;
 use App\Http\Controllers\ReviewSubmissionController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ServiceController;
@@ -28,6 +32,10 @@ Route::match(['GET', 'POST'], '/autodiscover/autodiscover.xml', [MailDiscoveryCo
 
 Route::get('/servicios', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/servicios/{service}', [ServiceController::class, 'show'])->name('services.show');
+
+Route::get('/portafolio', [PortfolioController::class, 'index'])->name('portfolio.index');
+Route::get('/portafolio/{work}', [PortfolioController::class, 'show'])->whereNumber('work')->name('portfolio.show');
+Route::get('/portafolio/archivos/{media}', [PortfolioMediaController::class, 'show'])->whereNumber('media')->name('portfolio.media');
 
 Route::view('/nosotros', 'about')->name('about');
 Route::view('/garantias', 'warranty')->name('warranty');
@@ -64,6 +72,17 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::put('/cuenta', [AdminProfileController::class, 'update'])
             ->middleware('throttle:5,1')
             ->name('profile.update');
+        Route::resource('categorias-portafolio', AdminPortfolioCategoryController::class)
+            ->parameters(['categorias-portafolio' => 'category'])
+            ->except('show')
+            ->names('portfolio-categories');
+        Route::get('/portafolio/archivos/{media}', [PortfolioMediaController::class, 'preview'])
+            ->whereNumber('media')
+            ->name('portfolio.media');
+        Route::resource('portafolio', AdminPortfolioWorkController::class)
+            ->parameters(['portafolio' => 'work'])
+            ->except('show')
+            ->names('portfolio');
         Route::resource('kits', AdminKitController::class)->except('show');
         Route::get('/prospectos/hoy', [AdminProspectController::class, 'today'])->name('prospects.today');
         Route::post('/prospectos/{prospect}/actividades', [AdminProspectActivityController::class, 'store'])->name('prospects.activities.store');
